@@ -29,5 +29,24 @@ class FlorenceCaptioner():
         )
     
     def generate_caption(self ,image:Image.Image ,detail_level:str = "detailed")->str:
-        pass
+        prompts = {
+            "short":"<CAPTION>" ,
+            "detailed":"<DETAILED_CAPTION>",
+            "very_detailed": "<MORE_DETAILED_CAPTION>"
+        }
+
+        task_prompt = prompts.get(detail_level ,"<DETAILED_CAPTION>")
+        inputs = self.processor(
+            text = task_prompt ,
+            images = image ,
+            return_tensors = "pt" ,
+        ).to(self.device ,self.dtype)
+
+        generated_id = self.model.generate(
+            input_ids = inputs["input_ids"] ,
+            pixel_values = inputs["pixel_values"] ,
+            max_new_tokens = 256 ,
+            num_beams = 3 ,
+            do_sample = False 
+        )
     
