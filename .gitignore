@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+ml/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML datasets and generated artifacts
+data/
+datasets/
+artifacts/
+outputs/
+predictions/
+runs/
+logs/
+checkpoints/
+models/
+weights/
+wandb/
+mlruns/
+
+# Large model/data files
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.h5
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.parquet
+*.csv
+*.tsv
+*.jsonl
+
+# Hugging Face / cache directories
+.cache/
+huggingface/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
