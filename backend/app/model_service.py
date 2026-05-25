@@ -27,7 +27,8 @@ class FlorenceCaptioner():
             self.model_id ,
             trust_remote_code = True          
         )
-    
+
+    # this function take an image and return a caption text for it 
     def generate_caption(self ,image:Image.Image ,detail_level:str = "detailed")->str:
         prompts = {
             "short":"<CAPTION>" ,
@@ -42,11 +43,28 @@ class FlorenceCaptioner():
             return_tensors = "pt" ,
         ).to(self.device ,self.dtype)
 
-        generated_id = self.model.generate(
+        generated_ids = self.model.generate(
             input_ids = inputs["input_ids"] ,
             pixel_values = inputs["pixel_values"] ,
             max_new_tokens = 256 ,
             num_beams = 3 ,
             do_sample = False 
         )
-    
+
+        generated_text = self.processor.batch_decode(
+            generated_ids ,
+            skip_special_token = False 
+        )[0]
+
+        parsed_answer = self.processor.post_process_generation(
+            generated_text,
+            task = task_prompt,
+            image_size = (image.width ,image.height)
+        )
+
+        caption = parsed_answer.get(task_prompt ,"")
+
+        if isinstance(caption ,str):
+            return caption.strip()
+        
+        return str(caption)
