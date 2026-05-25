@@ -53,7 +53,7 @@ class FlorenceCaptioner():
 
         generated_text = self.processor.batch_decode(
             generated_ids ,
-            skip_special_token = False 
+            skip_special_tokens = False 
         )[0]
 
         parsed_answer = self.processor.post_process_generation(
