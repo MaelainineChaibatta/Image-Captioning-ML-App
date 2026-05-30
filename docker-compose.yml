@@ -16,6 +16,8 @@ services:
     container_name: image_captioning_frontend
     ports: 
       - "8501:8501"
+    environment:
+      - API_URL=http://backend:8000/caption
     depends_on:
       - backend
 

@@ -1,10 +1,10 @@
 from html import escape
-
+import os 
 import requests
 import streamlit as st
 
 
-API_URL = "http://backend:8000/caption"
+API_URL = os.getenv("API_URL" ,"http://backend:8000/caption")
 
 DETAIL_OPTIONS = {
     "short": "Short",
