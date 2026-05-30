@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: image_captioning_backend
+    ports: 
+      - "8000:8000"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: image_captioning_frontend
+    ports: 
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  hf_cache:

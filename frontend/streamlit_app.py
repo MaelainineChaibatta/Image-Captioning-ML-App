@@ -4,7 +4,7 @@ import requests
 import streamlit as st
 
 
-API_URL = "http://127.0.0.1:8000/caption"
+API_URL = "http://backend:8000/caption"
 
 DETAIL_OPTIONS = {
     "short": "Short",
