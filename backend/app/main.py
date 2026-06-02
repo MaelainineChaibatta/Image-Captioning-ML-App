@@ -1,49 +1,59 @@
-#######################################################################################
-    # Import libraries!
-#######################################################################################
 from io import BytesIO
-from fastapi import FastAPI ,File ,UploadFile ,Form ,HTTPException
-from PIL import Image 
+from fastapi import FastAPI, File, UploadFile, Form, HTTPException
+from PIL import Image
 from app.model_service import FlorenceCaptioner
 
-#######################################################################################
-    # Developping apis with fastapi!
-#######################################################################################
+
 app = FastAPI(
-    title = "Image Captioner API" ,
-    description = "Generate image description using Florence Microsoft model",
-    version = "1.0.0" 
+    title="Image Captioning API",
+    description="Generate image descriptions using a pretrained vision-language model",
+    version="1.0.0"
 )
 
-captioner = FlorenceCaptioner()
+captioner = None
 
-# Home endpoint
+def get_captioner():
+    global captioner
+
+    if captioner is None:
+        captioner = FlorenceCaptioner()
+
+    return captioner
+
 @app.get("/")
 def home():
     return {
-        "message":"Image Captioning API is running "
+        "message": "Image Captioning API is running."
     }
 
-# Caption endpoint
+@app.get("/health")
+def health():
+    return {
+        "status": "ok"
+    }
+
 @app.post("/caption")
 async def caption_image(
-    file: UploadFile= File(...),
-    detail_level: str= Form("detailed")
+    file: UploadFile = File(...),
+    detail_level: str = Form("detailed")
 ):
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(
-            status_code = 400,
-            detail = "Please Upload a Valid Image!"
+            status_code=400,
+            detail="Please upload a valid image file."
         )
 
     try:
         image_bytes = await file.read()
         image = Image.open(BytesIO(image_bytes)).convert("RGB")
 
-        caption = captioner.generate_caption(
-            image = image,
-            detail_level = detail_level
+        model = get_captioner()
+
+        caption = model.generate_caption(
+            image=image,
+            detail_level=detail_level
         )
+
         return {
             "filename": file.filename,
             "detail_level": detail_level,
@@ -52,6 +62,6 @@ async def caption_image(
 
     except Exception as e:
         raise HTTPException(
-            status_code = 500,
-            detail = f"Caption generation failed : {str(e)}"           
+            status_code=500,
+            detail=f"Caption generation failed: {str(e)}"
         )
