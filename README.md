@@ -24,13 +24,12 @@ Florence-2 runs **inside the backend container** using PyTorch and Hugging Face 
 
 The model uses a CUDA GPU when available and otherwise runs on the CPU. This project uses the pretrained model for predictions; it does not train a new model.
 
-## On Google Cloud
+## Google Cloud 
 
 The project was deployed on Google Cloud. The diagram shows the two application containers and their request flow.
 
-The frontend's `API_URL` points to the backend's full `/caption` URL. Both Docker images support a `PORT` environment variable. Locally, Docker Compose connects the containers and keeps downloaded model files in the `hf_cache` volume.
 
-## Former deployment
+## Deployment
 
 After deployment, Google Cloud provided this frontend URL: [image-captioning-frontend-1033893503164.us-central1.run.app](https://image-captioning-frontend-1033893503164.us-central1.run.app/).
 
