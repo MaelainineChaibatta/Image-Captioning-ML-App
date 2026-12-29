@@ -10,7 +10,7 @@ The app uses **Streamlit** for the web interface, **FastAPI** for the backend, a
 
 ## How it works
 
-![Request flow: the user uploads an image through Streamlit; FastAPI runs Florence-2 inside the backend and returns the caption. Hugging Face supplies the model files when needed.](docs/architecture.png)
+![Request flow: the user uploads an image through Streamlit; FastAPI runs Florence-2 inside the backend and returns the caption. Hugging Face supplies the model files when needed.](images/architecture.png)
 
 1. **Upload:** Select an image, choose the level of detail, and click **Generate caption**.
 2. **Send:** Streamlit sends the image and your choice to the backend's `POST /caption` endpoint.
