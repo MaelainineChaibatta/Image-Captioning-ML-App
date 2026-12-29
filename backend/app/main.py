@@ -2,7 +2,7 @@ from io import BytesIO
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from PIL import Image
 from app.model_service import FlorenceCaptioner
-
+import traceback
 
 app = FastAPI(
     title="Image Captioning API",
@@ -61,6 +61,7 @@ async def caption_image(
         }
 
     except Exception as e:
+        traceback.print_exc()
         raise HTTPException(
             status_code=500,
             detail=f"Caption generation failed: {str(e)}"
